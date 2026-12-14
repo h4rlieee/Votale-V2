@@ -1,0 +1,36 @@
+.order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 3rem clamp(3rem, 7vw, 6rem); align-items: start; max-width: 68rem; margin: 0 auto; padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) 6rem; }
+.order-main { display: grid; gap: 1.25rem; justify-items: start; }
+.order-main > :is(.rows, .form, .tickets) { width: 100%; }
+.order-main h2 { margin-top: 1.25rem; }
+.pay-qr { padding: .75rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.summary { display: grid; gap: 1rem; padding: 1.5rem; border-radius: 8px; background: var(--shade); }
+.summary h2 { font-size: 1.0625rem; }
+.summary dl { display: grid; gap: .625rem; }
+.summary dl div { display: flex; justify-content: space-between; gap: 1.25rem; }
+.summary dt { color: var(--soft-ink); }
+.summary dd { text-align: right; overflow-wrap: anywhere; }
+.summary .sum { align-items: baseline; padding-top: .875rem; border-top: 1px solid var(--line); }
+.summary .sum dd { font-size: 1.5rem; font-weight: 650; line-height: 1.2; letter-spacing: -.02em; }
+
+.faces { display: flex; flex-wrap: wrap; justify-content: center; border-radius: var(--radius); background: var(--red); overflow: hidden; }
+.faces img { flex: 0 1 33%; width: 33%; max-width: 8rem; aspect-ratio: 1; margin-bottom: -.375rem; }
+.welcome { display: grid; gap: .625rem; width: 100%; padding: 1.5rem; border-radius: 8px; background: var(--shade); }
+.order-main .welcome h2 { margin: 0; }
+.welcome div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .25rem; }
+.welcome code { font: 650 1.25rem Archivo, system-ui, sans-serif; letter-spacing: .08em; }
+
+.tickets { display: grid; gap: 1.25rem; padding-top: .75rem; }
+.ticket { display: grid; grid-template-columns: 1fr 13rem; max-width: none; border-radius: 8px; overflow: hidden; background: var(--red); color: #fff; break-inside: avoid; }
+.ticket-main { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; min-height: 15rem; padding: 1.5rem; overflow: hidden; }
+.ticket-event { font-size: 1.75rem; font-weight: 800; font-stretch: 125%; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; }
+.ticket-name { margin-top: auto; }
+.ticket-name strong { display: block; font-size: 1.25rem; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.ticket:has(.character) :is(.ticket-name, .ticket-name + p) { max-width: calc(100% - 7rem); }
+.character { position: absolute; right: .5rem; bottom: -.5rem; width: 8.5rem; height: 8.5rem; }
+.ticket-code { display: grid; align-content: center; justify-items: center; gap: .875rem; padding: 1.5rem; background: #f7f3f3; color: var(--black); } /* light in both modes, so the QR code scans */
+.qr { width: 10rem; max-width: 100%; }
+.qr svg { display: block; width: 100%; height: auto; }
+.code { font-size: .9375rem; font-weight: 600; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 56rem) { .order { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 36rem) { .ticket { grid-template-columns: 1fr; } .ticket-main { min-height: 12rem; } .qr { width: 12rem; } }

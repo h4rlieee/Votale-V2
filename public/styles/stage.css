@@ -1,0 +1,22 @@
+/* The dancefloor. Its colours come from party/themes.js, which overwrites these when the lights change. */
+:root { --bg: #b50d26; --ink: #fff; }
+.dancefloor { --strip: 0px; background: var(--bg); color: var(--ink); }
+.dancefloor:has(.draft) { --strip: 2rem; }
+.draft { background: #1d0a0e; color: #fff; }
+.stage { position: relative; height: calc(100svh - var(--strip)); overflow: hidden; background: var(--bg); transition: background-color .3s; }
+#party { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stage-bar { position: absolute; inset: 0 0 auto; padding: 1.25rem var(--gutter); display: flex; justify-content: space-between; align-items: center; gap: .5rem; pointer-events: none; }
+.stage-bar > * { display: flex; gap: .5rem; align-items: center; }
+.stage-bar :is(a, button) { pointer-events: auto; }
+.stage :is(.soft, .brand) { border: 0; border-radius: var(--radius); color: var(--ink); white-space: nowrap; background: color-mix(in srgb, var(--ink) 12%, var(--bg)); }
+.stage .brand { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; }
+.stage .soft:hover { background: color-mix(in srgb, var(--ink) 20%, var(--bg)); }
+.stage .soft[aria-pressed=true]:not(.band *) { background: var(--ink); color: var(--bg); }
+.caption { position: absolute; inset: auto 0 0; max-width: none; padding: 0 var(--gutter) 1.25rem; text-align: center; pointer-events: none; }
+
+/* Keyboard way to play the furniture: appears when you tab into it */
+.band { position: absolute; top: 5rem; left: 0; right: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 0 1rem; opacity: 0; pointer-events: none; }
+.band:focus-within { opacity: 1; pointer-events: auto; }
+.band [aria-pressed=false] { text-decoration: line-through; }
+.no-3d :is(#party, .band) { display: none; }

@@ -1,0 +1,162 @@
+# Votale v2 dev log
+
+## Current state
+
+Event page with a lit sign and a line-up of 3D characters, a short checkout, and memberships people can join while ordering. Works end to end on this Mac: order, transfer details, host confirmation, QR tickets, door check-in, members.
+Not online. All event and bank details are placeholders in `config.js`.
+
+## 2026-12-15: Dark mode
+
+**Asked:** add dark mode.
+
+**Added**
+- Every page follows the visitor's device setting: near-black backgrounds, the same red, light text. Both sets of colours are at the top of `public/styles/base.css`.
+
+**Decisions**
+- No switch on the site. It follows the device, so there is nothing to learn or save.
+- QR codes stay dark on a light background in both modes so they scan at the door. Printed tickets use the light colours.
+- The red wall, the character stage and the dancefloor look the same in both modes.
+
+**Verified:** in the browser on a separate test copy, in dark: event page, ticket form with an error, payment, confirmed ticket, host sign in, orders, members dialog, door with a valid and an already used ticket, dancefloor; form and door also at phone size. Light mode rechecked on the event page and orders.
+
+**Not verified:** a real phone, scanning a ticket from a dark screen, printing.
+
+## 2026-12-15: Characters back up front, short checkout, join while ordering
+
+**Asked:** use the characters, but make them professional; let people check out in a few words, with the choice to sign up as a member.
+
+**Changed: characters**
+- A line-up of characters stands under the VOTALE sign, lit by the same light and casting shadows on the wall. The one nearest the light dances. Tapping one makes it jump.
+- Cleaner look: smoother shapes, small faces, six muted colours, contrasting shoes. The flower body, open-mouth faces, coral and rose are gone.
+- The ticket form has a live stage with one character per ticket. Each starts from a ready-made design, so changing it is optional.
+
+**Changed: checkout**
+- A guest fills in two things: name, and phone or email. Members with a link or code fill in nothing.
+- Shorter wording everywhere. The payment step fills in the payer name, and no longer asks for a transaction number.
+
+**Added: membership at checkout**
+- A "Become a member" box, off by default. The membership starts when the host confirms the payment, and the order page then shows the member link.
+- The host sees "Wants to join" on those orders, and "Signed up" or "Added by you" on the Members page.
+
+**Decisions**
+- People who sign up at checkout get the member price from the next edition. Otherwise anyone could sign up and immediately order again at the lower price. People the host adds still get it right away.
+- If the phone or email already belongs to a member, the order page says so but never shows that member's code.
+- Character options were replaced, which was safe because there were still no real orders.
+
+**Verified:** 19 tests pass (2 new). In the browser on a separate test copy: joining at checkout through to the confirmed page, ordering as a new member, ordering with only a code (1 member + 5 early bird = $87), wrong code, empty name, six characters on a phone-size screen, tapping a character, the light switch, Members and Orders pages, dancefloor. The event page ran at about 120 frames a second on this Mac.
+
+**Not verified:** a real phone, live camera scanning, how the music sounds, the reduced-motion setting, the form when 3D graphics are unavailable, the confirmed page of someone who signs up twice (only the storage rule is tested).
+
+## 2026-12-15: Event page redesign and memberships
+
+**Asked:** the UI still looks a bit unprofessional; add a membership feature so the admin can remember repeat customers.
+
+**Chosen by the user:** keep the characters but in a smaller role; members get a lower price; the host adds members.
+
+**Changed: design**
+- Homepage is now an event page. The top is a red wall where the pointer (or a finger) is a light, and the VOTALE letters cast real shadows. Below: details, prices, how booking works, and a normal ticket form.
+- Characters are an optional extra in the ticket form. The 3D dancefloor moved to its own page, `/dancefloor`.
+- Order page reads like a receipt, with a summary beside it. Tickets are red and white stubs. Host pages are plain lists.
+
+**Added: memberships**
+- Host page "Members": add, edit, remove, private notes, order history, spending, parties attended.
+- Anyone with two or more paid orders is suggested. Matching is by phone or email, however it was typed.
+- "Member" and "Repeat customer" labels on orders, "Member" at the door and in the downloaded guest list.
+- Each member has a code and a link. Opening the link applies the member price.
+- Orders now record which edition they were for. Changing `edition` in `config.js` starts sales fresh and keeps members and history.
+
+**Decisions**
+- The member price needs the code. A matching phone or email only links the order to the member, because anyone could type someone else's number.
+- One member-price ticket per member per event by default, so a shared link can't be used for a whole group. Set with `ticketsEach`.
+- A member never pays more than the going price, even if the member price is set too high.
+- The code travels after the # in the link, so it stays out of server logs.
+- Two people who always use different contacts (a phone once, an email once) can't be matched automatically. Orders made with the member link are matched either way.
+
+**Verified:** 17 tests pass (7 new, including upgrading an older database). In the browser: ordering with and without characters, the full path to door check-in, adding a suggested repeat customer, adding from an order, duplicate and wrong-code errors, member price applied then used up, removing a member, host data refused when signed out. Main pages checked at phone and desktop sizes.
+
+**Not verified:** a real phone (speed, dragging the light), live camera scanning, how the music sounds, the reduced-motion setting.
+
+## 2026-12-15: Professional red restyle
+
+**Asked:** make it more professional looking, with a red theme.
+
+**Changed**
+- Three light settings, all red: red room with white letters, near-black room with red letters, pale room with red letters. The old four-colour set is gone.
+- One typeface, Archivo, replacing the two playful ones. Squarer buttons, plainer panels, a ruled bar for date, place and price.
+- Guests: smaller faces, a red, black, white and neutral palette, and real headwear (beanie, bucket hat, headphones, fedora, cap) instead of joke hats.
+- Furniture: the toaster is now a turntable with a spinning record. Plain white fridge, red-coned speaker, simple lamp and plant. Shapes moved to `furniture-parts.js`.
+- Plainer wording throughout, and the host and door pages match.
+- On phones, the 3D scene on an order page now scrolls away so it doesn't crowd the QR codes.
+
+**Decisions**
+- Kept everything interactive. Only the styling was restrained.
+- Guest options were renamed and replaced, which was safe because no real orders existed.
+- Each guest colour now carries its own face and ticket text colour in `looks.js`.
+
+**Fixed along the way**
+- Motion ran in slow motion at low frame rates. It now keeps real time and drops frames instead.
+- Guests dropping in at page load knocked the letters off screen. Only thrown guests hit them now.
+- With few guests, everyone stood hidden behind the front one.
+
+**Verified:** 10 tests pass. In the browser: ordering, reporting payment, confirming, tickets, door check-in and reused ticket on phone size; home, guest maker, confirmed order and host list on desktop size; tapping the fridge, throwing a guest, all three light settings, the empty-name error.
+
+**Not verified:** frame rate after the restyle (the test window was running throttled), plus everything listed as not verified in the entry below.
+
+## 2026-12-15: Redone as an interactive 3D party
+
+**Asked:** the first draft was rejected ("pretty ass"). Redo everything, theme is my choice, make it interactive, keep it modular.
+
+**Built**
+- A live 3D dancefloor. VOTALE floats in foil balloons you can bat around, and anyone can be picked up and thrown.
+- Furniture plays the music: speaker, fridge, toaster, plant and lamp each switch one layer on or off.
+- Guest maker: body, colour, face, headwear and dance. Each ticket is one guest, so adding a friend adds a ticket.
+- Confirmed guests dance on the homepage. Unpaid ones stand and wait.
+- Tickets use the guest's colour and portrait, and the door screen shows the same character beside the name.
+- A light switch with four room colours that also recolour the page.
+
+**Decisions**
+- Three.js for 3D, no bundler. Everything in the scene is built from code, so there are no model or sound files.
+- Code split into small files by job. README has a table of what to open for each kind of change.
+- Guest looks are five digits stored on the ticket. No guest names are sent to the homepage.
+- Order rules carried over from the first draft (tested, and not what was wrong). Storage split into modules, and the window numbers replaced by looks.
+- Reduced-motion setting: people stand still and the camera doesn't move. No 3D available: the page still sells tickets.
+- First draft's code kept in `old-draft/`.
+
+**Verified:** 10 tests pass. In the browser on phone and desktop sizes: making guests, ordering, reporting payment, confirming, tickets, QR read from an image, reused and invalid tickets, undo, tapping furniture, throwing a guest, all four light settings. 120 frames a second with 50 guests on this Mac. Music measured for level, no clipping.
+
+**Fixed along the way:** faces sank into curved bodies, hazy colours, balloons blending into the background, thrown guests getting stuck, crowd spilling off phone screens.
+
+**Not verified:** how the music sounds to a person; speed and touch dragging on a real phone; live camera scanning; signed-out access to host data (coded to refuse, not tested); the no-3D and reduced-motion versions.
+
+**Next**
+- Real event and bank details.
+- Try it on a real phone.
+- Hosting. Rate limits use the connecting address, so they need adjusting behind a host's proxy.
+
+## 2026-12-15: First draft
+
+**Asked:** a website to sell tickets for a houseparty, with questions first.
+
+**Answers:** Votale v2 is the party's name (second edition). Placeholder event details. Early bird + regular. Bank transfer, confirmed by the host. "Dark red vibes". Anyone with the link can buy. QR scan at the door. A working site on the Mac.
+
+**Built:** guest page, private order page, host dashboard, door scanner, CSV guest list, 8 tests for the order logic.
+
+**Decisions**
+- One window on the house per ticket. Confirmed tickets light up, and the quantity picker previews yours.
+- Node's built-in HTTP server and SQLite, so there is little to install or maintain. Packages: `qrcode`, `jsqr`, two fonts.
+- Unpaid orders hold tickets for 12 hours. Orders with a reported payment don't expire, so a slow host never costs a guest their place.
+- An order that crosses the early bird limit is split across both prices. If the price changes mid-order, the guest must accept the new total.
+- The address appears only on confirmed orders.
+- No emails. Guests keep their order link, and the host can copy it from the dashboard.
+- A "draft" strip warns against sending money until `draft` is set to false.
+
+**Verified:** tests pass. In the browser at phone and desktop sizes: ordering, reporting payment, "not found", confirming, tickets, QR read from an image, reused and invalid tickets, undo. Markup in guest names shows as plain text.
+
+**Fixed along the way:** wordmark overflowed on phones; background was too close to black; payment details sat below the house on phones.
+
+**Not verified:** live camera scanning; signed-out access to the host data and CSV addresses (coded to refuse, not tested); order expiry in the browser (covered by tests only).
+
+**Next**
+- Real event and bank details.
+- Hosting. Rate limits use the connecting address, so they need adjusting behind a host's proxy.
+- Maybe email or WhatsApp delivery of the order link.
