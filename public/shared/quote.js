@@ -1,10 +1,10 @@
 // What an order costs. The browser uses this to show the total and the server uses it to charge it.
 // Member tickets go first, then early bird, then regular.
-export const pricesOf = (config) => ({
-  member: Math.round(config.member.price * 100),
-  early: Math.round(config.earlyBird.price * 100),
-  regular: Math.round(config.regular.price * 100),
-});
+// Without a member or early bird price, those count as the regular price.
+export function pricesOf({ member, earlyBird, regular }) {
+  const cents = (price) => Math.round((price ?? regular.price) * 100);
+  return { member: cents(member.price), early: cents(earlyBird?.price), regular: cents(regular.price) };
+}
 
 export function quote(qty, { earlyLeft, memberLeft = 0 }, prices) {
   // A member never pays more than everyone else is paying right now.
@@ -15,5 +15,5 @@ export function quote(qty, { earlyLeft, memberLeft = 0 }, prices) {
   return { member, early, regular, totalCents: member * prices.member + early * prices.early + regular * prices.regular };
 }
 
-export const describe = ({ member, early, regular }) =>
-  [member && `${member} member`, early && `${early} early bird`, regular && `${regular} regular`].filter(Boolean).join(' + ');
+export const describe = ({ member, early, regular }) => (!member && !early ? `${regular} ${regular === 1 ? 'ticket' : 'tickets'}` :
+  [member && `${member} member`, early && `${early} early bird`, regular && `${regular} regular`].filter(Boolean).join(' + '));

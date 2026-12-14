@@ -3,7 +3,24 @@
 ## Current state
 
 Event page with a lit sign and a line-up of 3D characters, a short checkout, and memberships people can join while ordering. Works end to end on this Mac: order, transfer details, host confirmation, QR tickets, door check-in, members.
-Not online. The code is public at github.com/h4rlieee/Votale-V2. Event settings in `config.js` and private details in `private/details.js` are still placeholders.
+Not online. The code is public at github.com/h4rlieee/Votale-V2. Date, venue and price are real. Capacity, age limit and sales closing time in `config.js`, and everything in `private/details.js`, are still placeholders.
+
+## 2026-12-15: Date, venue and price
+
+**Given, "for now":** 1 January, 22:00 until the end, Rp 250,000, Swill House, Jakarta.
+
+**Changed**
+- Those details are in `config.js`, with Jakarta time and rupiah. Dates and times now read "Friday 1 January, 22:00".
+- One price for everyone. Early bird and member prices are off (`null`) until the host sets them, and the pages leave them out.
+- An open end time shows as "till late".
+
+**Assumed:** sales close at 19:00 on the day, three hours before the start.
+
+**Fixed**
+- Copying the amount gave "250000.00", which a rupiah bank app could misread. Whole amounts now copy without decimals.
+- 24-hour times lost their ":00".
+
+**Verified:** 28 tests pass (2 new). In the browser on a separate test copy: event page, six tickets at phone size, copying the amount, payment, confirmed tickets, orders and members pages.
 
 ## 2026-12-15: Ready for hosting
 

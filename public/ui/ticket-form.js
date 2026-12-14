@@ -6,7 +6,7 @@ import { quote, describe } from '../shared/quote.js';
 import { encode, NO_LOOK } from '../party/looks.js';
 
 export function ticketForm({ stock, max, prices, currency, locale }) {
-  const money = new Intl.NumberFormat(locale, { style: 'currency', currency, trailingZeroDisplay: 'stripIfInteger' });
+  const money = new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', trailingZeroDisplay: 'stripIfInteger' });
   const form = $('#order');
   let qty = 1;
   let maker = null;
