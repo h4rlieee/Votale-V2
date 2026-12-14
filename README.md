@@ -32,6 +32,7 @@ Restart the server after editing `config.js`, `private/details.js` or anything i
 | The line-up under the sign, and the light on it | `public/party/cast.js` |
 | Who is in the line-up, and what new tickets start from | `CAST` in `public/party/looks.js` |
 | The ticket form | `public/ui/ticket-form.js`, `member-code.js` |
+| The payment screenshot | `public/ui/attach.js` (picking and shrinking), `lib/proof.js` (what's accepted) |
 | Characters in the ticket form | `public/ui/studio.js` (the stage), `maker.js` (the options) |
 | How prices add up | `public/shared/quote.js` |
 | Member rules | `lib/store/members.js`, matching in `contact.js` |
@@ -67,8 +68,9 @@ For the next party, change `edition` and the dates in `config.js`. Sales start f
 
 ## How an order moves
 
-`pending` (held for 12 hours) → `submitted` (guest says they paid) → `confirmed` (you found the money, tickets issued).
+`pending` (held for 12 hours) → `submitted` (guest sent a screenshot of their transfer) → `confirmed` (you found the money, tickets issued).
 Unpaid holds become `expired` and go back on sale. A reported payment never expires.
 
-`data/votale.db` holds the orders. Back it up once sales start.
+`data/votale.db` holds the orders and the payment screenshots, which can show guests' bank details. Back it up once sales start, keep it private, and delete it when you no longer need it.
+Screenshots can be faked. Check that the money is in your account before you confirm.
 `old-draft/` is the first design, kept for reference. Safe to delete.

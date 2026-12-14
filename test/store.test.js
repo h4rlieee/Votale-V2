@@ -41,7 +41,7 @@ test('refuses a total the guest did not see', () => {
 test('unpaid orders expire and return early bird tickets; reported payments do not', () => {
   const { clock, orders, stock, order } = setup();
   const unpaid = order(2), paid = order(1);
-  orders.reportPayment(paid.token, { payer: 'P' });
+  orders.reportPayment(paid.token, { payer: 'P', proof: Buffer.from('x') });
   clock.t += LATER;
   assert.equal(orders.byToken(unpaid.token).status, 'expired');
   assert.equal(orders.byToken(paid.token).status, 'submitted');

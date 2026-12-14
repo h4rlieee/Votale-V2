@@ -5,6 +5,24 @@
 Event page with a lit sign and a line-up of 3D characters, a short checkout, and memberships people can join while ordering. Works end to end on this Mac: order, transfer details, host confirmation, QR tickets, door check-in, members.
 Not online. The code is public at github.com/h4rlieee/Votale-V2. Event settings in `config.js` and private details in `private/details.js` are still placeholders.
 
+## 2026-12-15: Payment screenshot
+
+**Asked:** have guests attach a screenshot as payment confirmation.
+
+**Added**
+- A required screenshot on the payment page, with a preview and the option to change it. The guest can't press "I've paid" without one.
+- Orders page: payments to check show a thumbnail. Pressing it opens the screenshot with the amount and reference it should show. Other orders have a "See screenshot" link.
+- If the host marks a payment as not found, the guest is asked for a new screenshot, which replaces the old one.
+
+**Decisions**
+- Screenshots are stored in the orders database, so they stay off GitHub, and only the signed-in host can open them.
+- The guest's browser shrinks each picture and redraws it as a JPEG. That keeps uploads quick and drops hidden data such as location. The server accepts nothing else.
+- The host still confirms by hand. A screenshot is a hint, not proof.
+
+**Verified:** 24 tests pass (2 new). In the browser on a separate test copy: missing screenshot, a file that isn't a picture, upload, host view, not found then a second screenshot, confirming, refused when signed out, phone and desktop size, light and dark.
+
+**Not verified:** choosing a photo on a real phone, including iPhone HEIC photos.
+
 ## 2026-12-15: Private details, press to copy
 
 **Asked:** keep the real address and bank details out of the public repository, in a separate private file. Remove the copy buttons and let guests copy by pressing the text itself, and tell them they can.

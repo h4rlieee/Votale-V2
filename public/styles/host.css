@@ -29,6 +29,10 @@
 .row summary { min-height: 2rem; line-height: 2rem; font-size: .9375rem; font-weight: 500; cursor: pointer; }
 .row details ul { padding: .25rem 0 .5rem; }
 .row details li { display: grid; grid-template-columns: 1.2fr 1.5fr .6fr 1.2fr; gap: .125rem 1.5rem; max-width: none; padding: .5rem 0; border-top: 1px solid var(--line); font-size: .9375rem; }
+.proof { grid-column: 1 / -1; justify-self: start; width: 6rem; height: 6rem; padding: 0; border: 1px solid var(--field); border-radius: var(--radius); background: var(--card); overflow: hidden; cursor: zoom-in; }
+.proof img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+#proof a { justify-self: center; }
+#proof img { display: block; max-width: 100%; max-height: 55vh; border-radius: var(--radius); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 .row .actions :is(.go, .soft) { min-height: 2.5rem; }
 dialog { width: calc(100% - 2rem); max-width: 28rem; padding: 1.75rem; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); }

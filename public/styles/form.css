@@ -25,3 +25,12 @@ input::placeholder { color: var(--soft-ink); opacity: 1; }
 .copy:hover { text-decoration: underline solid 1.5px; }
 .copied { flex: none; color: var(--accent); font-size: .9375rem; }
 @media (max-width: 32rem) { .rows dt { width: 6.5rem; } }
+
+/* Attaching a picture. The real file input covers the whole area, unseen. */
+.attach { position: relative; display: grid; justify-items: center; gap: .75rem; padding: 1rem; border: 1px dashed var(--field); border-radius: var(--radius); background: var(--card); text-align: center; cursor: pointer; }
+.attach:hover { border-style: solid; }
+.attach span { line-height: 1.5rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.attach img { max-width: 100%; max-height: 14rem; border-radius: var(--radius); }
+.attach input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.attach:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -1px; }
+.attach:has([aria-invalid]) { border: 2px solid var(--accent); }

@@ -1,5 +1,6 @@
 import { $, pageData, showError, copyText, h } from '../ui/dom.js';
 import { api } from '../ui/api.js';
+import { attach } from '../ui/attach.js';
 import { decode } from '../party/looks.js';
 
 const { status } = pageData();
@@ -29,14 +30,17 @@ document.addEventListener('click', (e) => {
   if (value) copyText(value.dataset.copy, value.nextElementSibling);
 });
 
+const proof = $('.attach') && attach($('.attach'));
 $('#paid')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const { payer } = e.target.elements;
   if (!payer.value.trim()) return showError('Enter the name on the account you paid from.', payer);
+  if (!proof()) return showError('Attach a screenshot of your transfer.', e.target.elements.proof);
+  showError('');
   const button = $('.go', e.target);
   button.disabled = true;
   try {
-    await api(`${base}/paid`, { payer: payer.value });
+    await api(`${base}/paid`, { payer: payer.value, proof: proof() });
     location.reload();
   } catch (err) {
     showError(err.message);
