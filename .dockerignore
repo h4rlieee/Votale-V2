@@ -1,0 +1,9 @@
+# Only what the Dockerfile needs. Nothing private can end up in the image.
+*
+!package.json
+!package-lock.json
+!server.js
+!config.js
+!details.example.js
+!lib
+!public

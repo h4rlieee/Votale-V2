@@ -16,9 +16,9 @@ Node 24 or newer, SQLite, no build step.
 1. Put your real address, contact and bank details in `private/details.js`. The server makes that file on first run, and git ignores the whole `private` folder.
 2. Replace every value marked `PLACEHOLDER` in `config.js`.
 3. Set `draft: false` in `config.js` to remove the warning strip. It stays up until `private/details.js` is filled in too.
-4. Put the site online with https. Phone cameras only work for live scanning on https.
+4. Put the site online: see `HOSTING.md`. Phone cameras only work for live scanning on https, which hosts provide.
 
-`config.js` is on GitHub, so never put private details there. `private/`, `.env` and `data/` exist only on your computer: back them up, and copy `private/` to the host when the site goes online.
+`config.js` is on GitHub, so never put private details there. `private/`, `.env` and `data/` exist only on your computer: back them up. `HOSTING.md` says how to give a host the same details.
 
 Restart the server after editing `config.js`, `private/details.js` or anything in `lib/`.
 

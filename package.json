@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
+    "details": "node details-for-host.js",
     "test": "node --test 'test/*.test.js'"
   },
   "dependencies": {

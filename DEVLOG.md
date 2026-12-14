@@ -5,6 +5,27 @@
 Event page with a lit sign and a line-up of 3D characters, a short checkout, and memberships people can join while ordering. Works end to end on this Mac: order, transfer details, host confirmation, QR tickets, door check-in, members.
 Not online. The code is public at github.com/h4rlieee/Votale-V2. Event settings in `config.js` and private details in `private/details.js` are still placeholders.
 
+## 2026-12-15: Ready for hosting
+
+**Asked:** how to run it on GitHub Pages. Pages can't run a server, so the site was prepared for a real host instead.
+
+**Added**
+- `HOSTING.md`: steps for a free test tunnel and for Railway.
+- `Dockerfile`, `.dockerignore` and `railway.json`. Only named files go into the build, so nothing private can.
+- Private details can come from a `VOTALE_DETAILS` variable. `npm run -s details` prints it, including the payment QR image.
+- On a host, the site refuses to start without a passcode of 12 or more characters or without a permanent disk, and says why.
+
+**Fixed**
+- Spam limits went by the connecting address, which on a host is the same for everyone, so the 11th order in an hour would have been refused. `CLIENT_IP_HEADER` now names the header with the real address.
+- The order limit is 20 an hour per address instead of 10, because guests on one Wi-Fi share an address. Reporting a payment is limited per order.
+
+**Decisions**
+- Railway first: low monthly price, permanent disk, backups, and it fills in each visitor's address.
+
+**Verified:** 26 tests pass (2 new). A clean copy with only the Dockerfile's files ran on this Mac with host settings and a separate disk: refused to start without the disk, limits per visitor, secure sign-in cookie, private details and QR image on an order, order kept after a restart.
+
+**Not verified:** building the Docker image (Docker isn't on this Mac), Railway itself, the tunnel.
+
 ## 2026-12-15: Payment screenshot
 
 **Asked:** have guests attach a screenshot as payment confirmation.
