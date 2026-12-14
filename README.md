@@ -13,17 +13,21 @@ Node 24 or newer, SQLite, no build step.
 
 ## Before you share the link
 
-1. Replace every value marked `PLACEHOLDER` in `config.js`.
-2. Set `draft: false` in `config.js` to remove the warning strip.
-3. Put the site online with https. Phone cameras only work for live scanning on https.
+1. Put your real address, contact and bank details in `private/details.js`. The server makes that file on first run, and git ignores the whole `private` folder.
+2. Replace every value marked `PLACEHOLDER` in `config.js`.
+3. Set `draft: false` in `config.js` to remove the warning strip. It stays up until `private/details.js` is filled in too.
+4. Put the site online with https. Phone cameras only work for live scanning on https.
 
-Restart the server after editing `config.js` or anything in `lib/`.
+`config.js` is on GitHub, so never put private details there. `private/`, `.env` and `data/` exist only on your computer: back them up, and copy `private/` to the host when the site goes online.
+
+Restart the server after editing `config.js`, `private/details.js` or anything in `lib/`.
 
 ## Where things are
 
 | To change | Open |
 | --- | --- |
-| Date, prices, member price, bank details, capacity | `config.js` |
+| Date, prices, member price, capacity | `config.js` |
+| Address, contact, bank details, payment QR image | `private/details.js` |
 | The lit sign on the event page | `public/sign/` |
 | The line-up under the sign, and the light on it | `public/party/cast.js` |
 | Who is in the line-up, and what new tickets start from | `CAST` in `public/party/looks.js` |

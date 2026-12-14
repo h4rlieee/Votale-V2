@@ -18,14 +18,17 @@ export function showError(message, input, el = $('#error')) {
   if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
 }
 
+const timers = new WeakMap();
 export const pageData = () => JSON.parse($('#page-data').textContent);
 
-export async function copyText(text, button, done = 'Copied') {
-  const was = button.textContent;
+// `note` is where "Copied" shows for a moment: the button itself, or a spot beside it.
+export async function copyText(text, note, done = 'Copied') {
+  const was = note.dataset.was ??= note.textContent; // remembered, so pressing twice still puts it back
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = done;
-    setTimeout(() => { button.textContent = was; }, 1600);
+    note.textContent = done;
+    clearTimeout(timers.get(note));
+    timers.set(note, setTimeout(() => { note.textContent = was; }, 1600));
   } catch { prompt('Copy this:', text); }
 }
 

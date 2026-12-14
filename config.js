@@ -1,9 +1,10 @@
-// Everything about the party lives here. Edit, then restart the server.
+// The party's public settings. Edit, then restart the server.
+// This file is on GitHub. Your address, contact and bank details go in private/details.js instead.
 // Every value marked PLACEHOLDER is made up and must be replaced before you share the link.
 
 export default {
   // While true, guests see a "draft" strip warning that the details aren't real.
-  // Set to false once you've replaced every PLACEHOLDER below.
+  // Set to false once you've replaced every PLACEHOLDER below. It stays on until private/details.js is filled in too.
   draft: true,
 
   name: 'Votale',
@@ -15,11 +16,7 @@ export default {
   salesCloseAt: '2027-01-30T18:00:00+08:00', // PLACEHOLDER
 
   area: 'Your neighbourhood', // PLACEHOLDER, public
-  address: '12 Placeholder Street, Unit 34', // PLACEHOLDER, shown only after you confirm payment
-  arrivalNote: 'Ring the bell marked Votale.', // PLACEHOLDER, shown with the address
   minimumAge: 18, // PLACEHOLDER, set to null for no limit
-
-  hostContact: 'your phone or Instagram', // PLACEHOLDER, public
 
   currency: 'USD', // PLACEHOLDER
   locale: 'en-US',
@@ -34,12 +31,4 @@ export default {
 
   // How long an unpaid order keeps its tickets before they go back on sale.
   holdHours: 12,
-
-  payment: {
-    bank: 'Your bank', // PLACEHOLDER
-    accountName: 'Your account name', // PLACEHOLDER
-    accountNumber: '000 000 000', // PLACEHOLDER
-    // Optional: put a payment QR image in /public and write its name here, e.g. 'pay-qr.png'
-    qrImage: null,
-  },
 };

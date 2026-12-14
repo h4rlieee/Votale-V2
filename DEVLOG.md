@@ -3,7 +3,26 @@
 ## Current state
 
 Event page with a lit sign and a line-up of 3D characters, a short checkout, and memberships people can join while ordering. Works end to end on this Mac: order, transfer details, host confirmation, QR tickets, door check-in, members.
-Not online. All event and bank details are placeholders in `config.js`.
+Not online. The code is public at github.com/h4rlieee/Votale-V2. Event settings in `config.js` and private details in `private/details.js` are still placeholders.
+
+## 2026-12-15: Private details, press to copy
+
+**Asked:** keep the real address and bank details out of the public repository, in a separate private file. Remove the copy buttons and let guests copy by pressing the text itself, and tell them they can.
+
+**Changed**
+- Address, arrival note, host contact, bank details and the payment QR image moved from `config.js` to `private/`, which git ignores. The server makes `private/details.js` from `details.example.js` on first run.
+- On the payment page every detail is now pressable and copies itself, with "Tap or click any detail to copy it." above the list and a short "Copied" beside it. Bank name can be copied too.
+
+**Decisions**
+- A misspelled or empty detail stops the server with a clear message, so guests are never shown a made-up account by mistake.
+- The draft warning stays up until every made-up detail has been replaced, even if `draft` is set to false.
+- Buttons that copy a link (member link, guest link) stay, because the link itself isn't shown.
+
+**Fixed:** pressing a copy button twice quickly left it stuck on "Copied".
+
+**Verified:** 22 tests pass (3 new). In the browser on a separate test copy: copying the amount, reference and account number, a double press, phone and desktop size, light and dark, the host's guest link button. The private payment image was checked with a short script.
+
+**Not verified:** copying on a real phone.
 
 ## 2026-12-15: Dark mode
 

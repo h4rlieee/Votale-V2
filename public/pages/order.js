@@ -25,8 +25,8 @@ if (code) {
 }
 
 document.addEventListener('click', (e) => {
-  const button = e.target.closest('[data-copy]');
-  if (button) copyText(button.dataset.copy, button);
+  const value = e.target.closest('[data-copy]');
+  if (value) copyText(value.dataset.copy, value.nextElementSibling);
 });
 
 $('#paid')?.addEventListener('submit', async (e) => {

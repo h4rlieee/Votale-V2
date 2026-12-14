@@ -19,7 +19,9 @@ input::placeholder { color: var(--soft-ink); opacity: 1; }
 .rows > div:last-child { border-bottom: 1px solid var(--line); }
 .rows dt { flex: none; width: 8.5rem; color: var(--soft-ink); }
 .rows dd { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-.rows dd:has(.soft) { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.rows dd:has(.copy) { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
 .rows dd small { display: block; font-weight: 400; }
-.rows .soft { flex: none; white-space: nowrap; overflow-wrap: normal; }
+.copy { min-width: 0; min-height: 2.75rem; margin: -.375rem 0; padding: .25rem 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; user-select: text; -webkit-user-select: text; text-decoration: underline dotted 1.5px; text-decoration-color: var(--field); text-underline-offset: .3em; }
+.copy:hover { text-decoration: underline solid 1.5px; }
+.copied { flex: none; color: var(--accent); font-size: .9375rem; }
 @media (max-width: 32rem) { .rows dt { width: 6.5rem; } }
